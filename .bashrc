@@ -6,9 +6,9 @@
 # Author: Olivier Sirol <czo@free.fr>
 # License: GPL-2.0 (http://www.gnu.org/copyleft)
 # File Created: 23 November 1998
-# Last Modified: Friday 06 November 2026, 18:04
-# $Id: .bashrc,v 1.42 2026/11/06 18:04:25 czo Git $
-# Edit Time: 210:57:08
+# Last Modified: Saturday 14 November 2026, 18:19
+# $Id: .bashrc,v 1.42 2026/11/14 18:19:21 czo Git $
+# Edit Time: 210:59:09
 # Description:
 #
 #       bash config file
@@ -689,6 +689,7 @@ alias ffmpeg='\ffmpeg -hide_banner'
 alias ffprobe='\ffprobe -hide_banner'
 
 ## finally, in 2026: goodbye CVS, hello Git
+alias cva='cd ~/etc ; git add . ; cd -'
 alias cvu='cd ~/etc ; git status ; git pull ; cd -'
 alias cvd='cd ~/etc ; git diff ; cd -'
 alias cvc='cd ~/etc ; git commit -a -mupdate ; git push ; cd -'

@@ -6,9 +6,9 @@
 # Author: Olivier Sirol <czo@free.fr>
 # License: GPL-2.0 (http://www.gnu.org/copyleft)
 # File Created: 23 April 1996
-# Last Modified: Friday 06 November 2026, 18:05
-# $Id: .zshrc,v 1.42 2026/11/06 18:05:10 czo Git $
-# Edit Time: 145:44:54
+# Last Modified: Saturday 14 November 2026, 18:19
+# $Id: .zshrc,v 1.42 2026/11/14 18:19:36 czo Git $
+# Edit Time: 145:45:02
 # Description:
 #
 #       zsh config file
@@ -811,6 +811,7 @@ alias ffmpeg='\ffmpeg -hide_banner'
 alias ffprobe='\ffprobe -hide_banner'
 
 ## finally, in 2026: goodbye CVS, hello Git
+alias cva='cd ~/etc ; git add . ; cd -'
 alias cvu='cd ~/etc ; git status ; git pull ; cd -'
 alias cvd='cd ~/etc ; git diff ; cd -'
 alias cvc='cd ~/etc ; git commit -a -mupdate ; git push ; cd -'
