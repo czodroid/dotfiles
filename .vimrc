@@ -6,9 +6,9 @@
 " Author: Olivier Sirol <czo@free.fr>
 " License: GPL-2.0 (http://www.gnu.org/copyleft)
 " File Created: 11 mai 1995
-" Last Modified: Saturday 19 December 2026, 11:58
-" $Id: .vimrc,v 1.590 2026/05/20 13:09:02 czo Exp $
-" Edit Time: 309:05:04
+" Last Modified: Saturday 19 December 2026, 12:04
+" $Id: .vimrc,v 1.42 2026/12/19 12:04:16 czo Git $
+" Edit Time: 309:05:16
 " Description:
 "
 "                 vim config file
