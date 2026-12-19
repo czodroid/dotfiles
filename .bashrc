@@ -6,9 +6,9 @@
 # Author: Olivier Sirol <czo@free.fr>
 # License: GPL-2.0 (http://www.gnu.org/copyleft)
 # File Created: 23 November 1998
-# Last Modified: Saturday 14 November 2026, 18:19
-# $Id: .bashrc,v 1.42 2026/11/14 18:19:21 czo Git $
-# Edit Time: 210:59:09
+# Last Modified: Sunday 13 December 2026, 18:10
+# $Id: .bashrc,v 1.42 2026/12/13 18:10:19 czo Git $
+# Edit Time: 211:02:29
 # Description:
 #
 #       bash config file
@@ -773,6 +773,7 @@ alias OL='opkg files'
 alias OF='opkg search'
 
 # alpine, openwrt: apk
+# apk adbdump vim-full-9.2.1014-r1.apk | grep -A 10 "depends:"
 alias KU='apk update'
 alias KI='apk add --allow-untrusted'
 alias KP='apk del'
@@ -854,6 +855,7 @@ alias RemeberThis_macbook_kbd_bright_30='echo 30 > /sys/class/leds/smc\:\:kbd_ba
 alias RemeberThis_macbook_vid_bright_30='echo 30 > /sys/class/backlight/acpi_video0/brightness'
 alias RemeberThis_mac_czo='openssl rand -hex 2 | sed "s/\(..\)\(..\)/00:67:90:79:\1:\2/"'
 alias RemeberThis_mac_random='openssl rand -hex 6 | sed "s/\(..\)/\1:/g; s/.$//"'
+alias RemeberThis_mac_mist='sudo mist download installer "Tahoe" iso --iso-name "%NAME%-%VERSION%-%BUILD%.iso" --cache-downloads --temporary-directory /Users/Shared/Mist/Cache --output-directory .'
 alias RemeberThis_mailq_repost='postqueue -p | awk "/^[0-9A-F]/ { print \"postqueue -i \" \$1 \" ; sleep 1s ;\" }" | sh'
 alias RemeberThis_perl_sub='perl -i -pe "s/10\.9\./10.10./g" AAA*'
 alias RemeberThis_pkg_debian_purge_removed_pkg="dpkg --list | grep '^rc' | cut -d ' ' -f 3 | xargs dpkg --purge"

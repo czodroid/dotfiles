@@ -6,9 +6,9 @@
 " Author: Olivier Sirol <czo@free.fr>
 " License: GPL-2.0 (http://www.gnu.org/copyleft)
 " File Created: 11 mai 1995
-" Last Modified: Tuesday 03 November 2026, 11:28
+" Last Modified: Saturday 19 December 2026, 11:58
 " $Id: .vimrc,v 1.590 2026/05/20 13:09:02 czo Exp $
-" Edit Time: 308:47:49
+" Edit Time: 309:05:04
 " Description:
 "
 "                 vim config file
@@ -176,7 +176,9 @@ endif
 
 if exists('+listchars')
     if version >= 802
-        set listchars=tab:-->,trail:¶,space:·
+        " show only tabs
+        set listchars=tab:-->,
+        " set listchars=tab:-->,trail:¶,space:·
     elseif version >= 800
         set listchars=tab:>-,trail:¶,space:·
     else
@@ -220,10 +222,15 @@ let g:indentLine_leadingSpaceEnabled = 1
 
 " Template
 let g:DoCzoTemplate=1
-let g:DoCzoTab=1
 let g:TemplateMaxHeaderLines=150
 let g:TemplateAuthor="Olivier Sirol <czo@free.fr>"
 let g:TemplateLicense="GPL-2.0 (http:\\/\\/www.gnu.org\\/copyleft)"
+
+" CzoInvTab
+let g:DoCzoTab=1
+
+" CzoTTW
+let g:DoCzoTTW=1
 
 " Correct if needed
 let vimtemplatefile="$HOME/.vimtemplate"
@@ -492,6 +499,15 @@ function! CzoInvTab ()
     endif
 endfunction
 
+command!  CzoInvTTW call CzoInvTTW ()
+function! CzoInvTTW ()
+    if g:DoCzoTTW
+        let g:DoCzoTTW=0
+    else
+        let g:DoCzoTTW=1
+    endif
+endfunction
+
 command!  CzoInvTemplate call CzoInvTemplate ()
 function! CzoInvTemplate ()
     if g:DoCzoTemplate
@@ -659,11 +675,13 @@ endfunction
 
 " for autocmd
 function! CzoTTW ()
-    if version >= 601
-        let l = line(".")
-        let c = col(".")
-        exec '%s/\s\+$//e'
-        call cursor(l, c)
+    if g:DoCzoTTW
+        if version >= 601
+            let l = line(".")
+            let c = col(".")
+            exec '%s/\s\+$//e'
+            call cursor(l, c)
+        endif
     endif
 endfunction
 
@@ -1660,7 +1678,6 @@ function! TemplateCzo (...)
                  \\<nl> * License:
                  \\<nl> * File Created:
                  \\<nl> * Last Modified:
-                 \\<nl> * $VIMEX{=strftime(\\"Id:$\\")}
                  \\<nl> * Edit Time:
                  \\<nl> * Description:
                  \\<nl> *
@@ -1818,7 +1835,6 @@ function! TemplateCzo (...)
                  \\<nl>// License:
                  \\<nl>// File Created:
                  \\<nl>// Last Modified:
-                 \\<nl>// $VIMEX{=strftime(\\"Id:$\\")}
                  \\<nl>// Edit Time:
                  \\<nl>// Description:
                  \\<nl>//
@@ -1873,7 +1889,6 @@ function! TemplateCzo (...)
                  \\<nl>// License:
                  \\<nl>// File Created:
                  \\<nl>// Last Modified:
-                 \\<nl>// $VIMEX{=strftime(\\"Id:$\\")}
                  \\<nl>// Edit Time:
                  \\<nl>// Description:
                  \\<nl>//
@@ -1931,7 +1946,6 @@ function! TemplateCzo (...)
                  \\<nl>// License:
                  \\<nl>// File Created:
                  \\<nl>// Last Modified:
-                 \\<nl>// $VIMEX{=strftime(\\"Id:$\\")}
                  \\<nl>// Edit Time:
                  \\<nl>// Description:
                  \\<nl>//
@@ -1997,7 +2011,6 @@ function! TemplateCzo (...)
                  \\<nl>// License:
                  \\<nl>// File Created:
                  \\<nl>// Last Modified:
-                 \\<nl>// $VIMEX{=strftime(\\"Id:$\\")}
                  \\<nl>// Edit Time:
                  \\<nl>// Description:
                  \\<nl>//
@@ -2023,7 +2036,6 @@ function! TemplateCzo (...)
                  \\<nl>-- License:
                  \\<nl>-- File Created:
                  \\<nl>-- Last Modified:
-                 \\<nl>-- $VIMEX{=strftime(\\"Id:$\\")}
                  \\<nl>-- Edit Time:
                  \\<nl>-- Description:
                  \\<nl>--
@@ -2059,7 +2071,6 @@ function! TemplateCzo (...)
                  \\<nl>// License:
                  \\<nl>// File Created:
                  \\<nl>// Last Modified:
-                 \\<nl>// $VIMEX{=strftime(\\"Id:$\\")}
                  \\<nl>// Edit Time:
                  \\<nl>// Description:
                  \\<nl>//
@@ -2228,7 +2239,6 @@ function! TemplateCzo (...)
                  \\<nl># License:
                  \\<nl># File Created:
                  \\<nl># Last Modified:
-                 \\<nl># $VIMEX{=strftime(\\"Id:$\\")}
                  \\<nl># Edit Time:
                  \\<nl># Description:
                  \\<nl>#               Makefile for this project
@@ -2291,7 +2301,6 @@ function! TemplateCzo (...)
                  \\<nl>// License:
                  \\<nl>// File Created:
                  \\<nl>// Last Modified:
-                 \\<nl>// $VIMEX{=strftime(\\"Id:$\\")}
                  \\<nl>// Edit Time:
                  \\<nl>// Description:
                  \\<nl>//
@@ -2312,7 +2321,6 @@ function! TemplateCzo (...)
                  \\<nl># License:
                  \\<nl># File Created:
                  \\<nl># Last Modified:
-                 \\<nl># $VIMEX{=strftime(\\"Id:$\\")}
                  \\<nl># Edit Time:
                  \\<nl># Description:
                  \\<nl>#
@@ -2369,7 +2377,6 @@ function! TemplateCzo (...)
                  \\<nl># License:
                  \\<nl># File Created:
                  \\<nl># Last Modified:
-                 \\<nl># $VIMEX{=strftime(\\"Id:$\\")}
                  \\<nl># Edit Time:
                  \\<nl># Description:
                  \\<nl>#
@@ -2415,7 +2422,6 @@ function! TemplateCzo (...)
                  \\<nl># License:
                  \\<nl># File Created:
                  \\<nl># Last Modified:
-                 \\<nl># $VIMEX{=strftime(\\"Id:$\\")}
                  \\<nl># Edit Time:
                  \\<nl># Description:
                  \\<nl>#
@@ -2445,7 +2451,6 @@ function! TemplateCzo (...)
                  \\<nl>// License:
                  \\<nl>// File Created:
                  \\<nl>// Last Modified:
-                 \\<nl>// $VIMEX{=strftime(\\"Id:$\\")}
                  \\<nl>// Edit Time:
                  \\<nl>// Description:
                  \\<nl>//
